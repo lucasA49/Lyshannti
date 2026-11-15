@@ -6,7 +6,6 @@ import { buttonVariants } from "@/components/ui/button-variants"
 import { ImagePlaceholder } from "@/components/ui/image-placeholder"
 import { LotusIcon } from "@/components/brand/lotus-icon"
 import { Container } from "@/components/layout/container"
-import { Logo } from "@/"
 
 const imageLabel = "Lys rose, bougie et huile de soin sur des serviettes"
 

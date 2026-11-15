@@ -1,7 +1,7 @@
-import Link from "next/link"
-import { cn } from "cn"
 
-import { LotusIcon } from "@/components/brand/lotus-icon"
+import Link from "next/link"
+import Image from "next/image"
+import { cn } from "cn"
 import { siteConfig } from "@/config/site"
 
 function Logo({ className }: { className?: string }) {
@@ -14,7 +14,14 @@ function Logo({ className }: { className?: string }) {
         className
       )}
     >
-      <LotusIcon className="h-7 w-11 text-gold lg:h-8 lg:w-12" />
+      <Image
+        src="/logo.svg"
+        alt={`Logo ${siteConfig.name}`}
+        width={48}
+        height={32}
+        className="h-7 w-auto lg:h-8"
+      />
+
       <span className="font-heading text-2xl text-blush lg:text-[1.7rem]">
         {siteConfig.name}
       </span>

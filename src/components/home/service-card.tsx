@@ -21,7 +21,7 @@ function ServiceCard({ service }: { service: Service }) {
             </h3>
             <p className="mt-1.5 text-sm text-plum/75">{service.excerpt}</p>
           </div>
-        </div>
+        </div> 
 
         <Link
           href={`/prestations#${service.slug}`}
