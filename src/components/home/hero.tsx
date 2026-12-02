@@ -37,7 +37,7 @@ function Hero() {
             <br />
 vers ton alignement <br /> et ta lumiere          </h1>
           <p className="mt-5 max-w-md text-lg text-plum/80">
-            Des prestations uniques et personnalisées pour révéler votre beauté.
+            Des  uniques et personnalisées pour révéler votre beauté.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link
