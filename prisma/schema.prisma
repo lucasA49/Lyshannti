@@ -1,11 +1,14 @@
-// Schéma de la base de données Lyshannti (PostgreSQL, Prisma 7).
+// Schéma de la base de données Lyshannti (MySQL / MariaDB, Prisma 7).
 // Les écrans de l'admin et les pages publiques lisent ces tables via
-// src/lib/blog.ts et src/lib/admin/*.ts (aujourd'hui sur des données de démo).
+// src/lib/blog.ts et src/lib/admin/*.ts.
 //
 // Règles :
 // - toute modification passe par une migration (`prisma migrate dev`), jamais
 //   `db push` en production ;
-// - noms de tables en snake_case (@@map), champs en camelCase côté code.
+// - noms de tables en snake_case (@@map), champs en camelCase côté code ;
+// - MySQL : un `String` sans précision devient VARCHAR(191). Tout texte qui peut
+//   dépasser 191 caractères a un type explicite (@db.VarChar(n) ou @db.Text),
+//   aligné sur la limite de validation Zod correspondante.
 
 generator client {
   provider = "prisma-client"
@@ -13,7 +16,7 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "mysql"
 }
 
 // ─── Authentification (NextAuth v4, sessions JWT) ────────────────────────────
@@ -28,7 +31,7 @@ enum Role {
 
 model User {
   id             String    @id @default(cuid())
-  email          String    @unique
+  email          String    @unique @db.VarChar(255)
   name           String
   /// Hash bcrypt (le sel est inclus dans le hash). Jamais de mot de passe en clair.
   passwordHash   String
@@ -63,7 +66,7 @@ model PasswordResetToken {
 /// Tentatives de connexion (limitation anti-force brute). Purgées après 24 h.
 model LoginAttempt {
   id        String   @id @default(cuid())
-  email     String
+  email     String   @db.VarChar(255)
   ipAddress String
   success   Boolean
   createdAt DateTime @default(now())
@@ -123,7 +126,7 @@ model Article {
   slug           String        @unique
   title          String
   /// Chapô (introduction), aussi meta description par défaut.
-  excerpt        String
+  excerpt        String        @db.VarChar(500)
   /// Document JSON de l'éditeur Tiptap (lu par RichText). Jamais de HTML brut.
   content        Json
   status         ArticleStatus @default(DRAFT)
@@ -141,9 +144,9 @@ model Article {
 
   // Réglages SEO (vides = valeurs par défaut : titre, chapô, image principale)
   metaTitle       String?
-  metaDescription String?
+  metaDescription String? @db.VarChar(255)
   focusKeyword    String?
-  canonicalUrl    String?
+  canonicalUrl    String? @db.VarChar(2048)
   ogImageId       String?
 
   createdAt DateTime @default(now())
@@ -157,7 +160,6 @@ model Article {
   tags     ArticleTag[]
 
   // Requêtes du blog : articles publiés par date, par catégorie, corbeille.
-  // La recherche plein texte (tsvector « french ») sera ajoutée par migration SQL.
   @@index([status, publishedAt])
   @@index([categoryId, publishedAt])
   @@index([deletedAt])
@@ -180,15 +182,15 @@ model ArticleTag {
 model Media {
   id           String   @id @default(cuid())
   /// Nom d'origine, affiché dans l'admin.
-  filename     String
+  filename     String   @db.VarChar(255)
   /// Clé du fichier sur le stockage (nom généré, jamais celui envoyé).
   storageKey   String   @unique
-  url          String
+  url          String   @db.VarChar(500)
   mimeType     String
   sizeBytes    Int
   width        Int
   height       Int
-  alt          String   @default("")
+  alt          String   @default("") @db.VarChar(255)
   uploadedById String?
   createdAt    DateTime @default(now())
 
@@ -212,10 +214,10 @@ enum ContactStatus {
 model Contact {
   id        String        @id @default(cuid())
   name      String
-  email     String
+  email     String        @db.VarChar(255)
   phone     String?
   subject   String
-  message   String
+  message   String        @db.Text
   status    ContactStatus @default(NEW)
   createdAt DateTime      @default(now())
   updatedAt DateTime      @updatedAt
@@ -232,15 +234,15 @@ model Setting {
   id                Int      @id @default(1)
   siteName          String
   tagline           String   @default("")
-  description       String   @default("")
+  description       String   @default("") @db.VarChar(300)
   phone             String   @default("")
-  email             String   @default("")
+  email             String   @default("") @db.VarChar(255)
   city              String   @default("")
   hours             String   @default("")
-  instagramUrl      String   @default("")
-  facebookUrl       String   @default("")
-  linkedinUrl       String   @default("")
-  notificationEmail String
+  instagramUrl      String   @default("") @db.VarChar(500)
+  facebookUrl       String   @default("") @db.VarChar(500)
+  linkedinUrl       String   @default("") @db.VarChar(500)
+  notificationEmail String   @db.VarChar(255)
   updatedAt         DateTime @updatedAt
 
   @@map("settings")

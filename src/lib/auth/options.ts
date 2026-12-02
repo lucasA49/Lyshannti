@@ -29,7 +29,8 @@ export const AUTH_ERRORS = { invalid: "CredentialsSignin", blocked: "TooManyAtte
 function clientIp(headers: Record<string, string | string[] | undefined> | undefined) {
   const forwarded = headers?.["x-forwarded-for"]
   const value = Array.isArray(forwarded) ? forwarded[0] : forwarded
-  return value?.split(",")[0]?.trim() || "inconnue"
+  // 45 caractères = adresse IPv6 la plus longue (l'en-tête peut être falsifié).
+  return value?.split(",")[0]?.trim().slice(0, 45) || "inconnue"
 }
 
 export const authOptions: NextAuthOptions = {

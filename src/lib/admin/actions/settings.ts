@@ -9,8 +9,8 @@ import type { ActionResult } from "@/lib/admin/actions/articles"
 import { requireAdmin } from "@/lib/auth/session"
 import { db } from "@/lib/db"
 
-const optionalUrl = z.union([z.literal(""), z.url("Adresse invalide (elle doit commencer par https://).")])
-const optionalEmail = z.union([z.literal(""), z.email("E-mail public invalide.")])
+const optionalUrl = z.union([z.literal(""), z.url("Adresse invalide (elle doit commencer par https://).").max(500, "Adresse trop longue.")])
+const optionalEmail = z.union([z.literal(""), z.email("E-mail public invalide.").max(255, "Adresse e-mail trop longue.")])
 
 const settingsSchema = z.object({
   name: z.string().trim().min(1, "Le nom du site est obligatoire.").max(60),
@@ -23,7 +23,7 @@ const settingsSchema = z.object({
   instagram: optionalUrl,
   facebook: optionalUrl,
   linkedin: optionalUrl,
-  notificationEmail: z.email("E-mail de notification invalide."),
+  notificationEmail: z.email("E-mail de notification invalide.").max(255, "Adresse e-mail trop longue."),
 })
 
 export async function saveSettings(input: unknown): Promise<ActionResult> {

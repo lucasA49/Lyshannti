@@ -5,7 +5,7 @@ import { z } from "zod"
 // Messages volontairement génériques (ne jamais dire si l'email existe).
 
 export const loginSchema = z.object({
-  email: z.email("Veuillez indiquer une adresse e-mail valide."),
+  email: z.email("Veuillez indiquer une adresse e-mail valide.").max(255, "Adresse e-mail trop longue."),
   password: z.string().min(1, "Veuillez indiquer votre mot de passe.").max(200),
   remember: z.boolean(),
 })
@@ -13,7 +13,7 @@ export const loginSchema = z.object({
 export type LoginInput = z.infer<typeof loginSchema>
 
 export const forgotPasswordSchema = z.object({
-  email: z.email("Veuillez indiquer une adresse e-mail valide."),
+  email: z.email("Veuillez indiquer une adresse e-mail valide.").max(255, "Adresse e-mail trop longue."),
 })
 
 export type ForgotPasswordInput = z.infer<typeof forgotPasswordSchema>

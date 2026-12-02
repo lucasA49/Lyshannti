@@ -150,8 +150,8 @@ export async function getPostBySlug(slug: string): Promise<PostDetail | undefine
   }
 }
 
-// Recherche serveur (titre et chapô, insensible à la casse).
-// À faire évoluer : recherche plein texte PostgreSQL « french » (accents, pluriels).
+// Recherche serveur (titre et chapô). Insensible à la casse et aux accents
+// grâce à la collation MySQL par défaut (utf8mb4_*_ci) : pas besoin de `mode`.
 export async function searchPosts(query: string): Promise<PostSummary[]> {
   const terms = query.trim().split(/\s+/).filter(Boolean).slice(0, 8)
   if (terms.length === 0) return []
@@ -159,10 +159,7 @@ export async function searchPosts(query: string): Promise<PostSummary[]> {
     where: {
       ...published(),
       AND: terms.map((term) => ({
-        OR: [
-          { title: { contains: term, mode: "insensitive" } },
-          { excerpt: { contains: term, mode: "insensitive" } },
-        ],
+        OR: [{ title: { contains: term } }, { excerpt: { contains: term } }],
       })),
     },
     select: summarySelect,

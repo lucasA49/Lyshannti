@@ -16,7 +16,7 @@ export const contactSchema = z.object({
     .trim()
     .min(2, "Veuillez indiquer votre nom.")
     .max(100, "Votre nom est trop long."),
-  email: z.email("Veuillez indiquer une adresse email valide."),
+  email: z.email("Veuillez indiquer une adresse email valide.").max(255, "Adresse e-mail trop longue."),
   phone: z
     .string()
     .trim()

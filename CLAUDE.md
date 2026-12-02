@@ -32,7 +32,7 @@ Espace sécurisé `/admin` comprenant :
 - Gestion des demandes de contact : consultation, recherche, filtres et statuts (nouveau, en cours, traité).
 
 ## 4. Backend et base de données
-PostgreSQL avec Prisma 7 (adaptateur `@prisma/adapter-pg`, config dans `prisma.config.ts`, client généré dans `src/generated/prisma`).
+MySQL / MariaDB (Hostinger MySQL) avec Prisma 7 (adaptateur `@prisma/adapter-mariadb` via `src/lib/db-adapter.ts`, config dans `prisma.config.ts`, client généré dans `src/generated/prisma`, non versionné : `npm run build` lance `prisma generate`). Passage de PostgreSQL à MySQL validé le 2026-12-02. En MySQL, un `String` sans précision = VARCHAR(191) : tout texte plus long a un `@db.VarChar(n)` / `@db.Text` aligné sur la limite Zod.
 
 Tables principales : `users`, `articles`, `categories`, `tags`, `article_tags`, `media`, `contacts`, `settings`.
 
@@ -44,7 +44,7 @@ Le formulaire de contact enregistre les demandes en base et envoie une notificat
 - Next.js 16.4.4 / React 19.3.0 / TypeScript
 - Tailwind CSS 4
 - shadcn/ui avec Base UI, style `base-nova` (composants dans `src/components/ui`, helper `cn` du paquet `cn`)
-- Prisma 7 + PostgreSQL (`pg`)
+- Prisma 7 + MySQL (`@prisma/adapter-mariadb`)
 - NextAuth `next-auth` v4 (pas Auth.js v5) + `bcryptjs`
 - Tiptap 3
 - Resend
@@ -98,12 +98,12 @@ Code propre, documenté, maintenable et évolutif.
 - Authentification admin : `src/lib/auth/options.ts` (NextAuth), `src/lib/auth/session.ts` (`getAdminSession` / `requireAdmin`, à appeler dans CHAQUE page, Server Action et Route Handler de l'admin), `src/proxy.ts` (première redirection). Compte de développement : `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` dans `.env`.
 - Après toute migration / `prisma generate`, redémarrer `npm run dev` : le client Prisma est gardé en mémoire (`globalThis`) et garderait l'ancien schéma.
 - Démo GitHub Pages figée depuis le 2026-11-03 (workflow en lancement manuel) : le backend a besoin d'un serveur.
-- Source des données : `DATABASE_URL` défini → PostgreSQL (`src/lib/blog-db.ts`, `src/lib/admin/admin-db.ts`, chargés à la demande) ; absent → données de démo (build GitHub Pages). Les composants « use client » n'importent que des fichiers sans accès aux données (`blog-types.ts`, `blog-urls.ts`, `admin/labels.ts`, `blog-demo.ts`) ; jamais `@/lib/db`, `@/lib/blog` ou `@/lib/admin/*` (sauf `import type`).
+- Source des données : `DATABASE_URL` défini → MySQL (`src/lib/blog-db.ts`, `src/lib/admin/admin-db.ts`, chargés à la demande) ; absent → données de démo (build GitHub Pages). Les composants « use client » n'importent que des fichiers sans accès aux données (`blog-types.ts`, `blog-urls.ts`, `admin/labels.ts`, `blog-demo.ts`) ; jamais `@/lib/db`, `@/lib/blog` ou `@/lib/admin/*` (sauf `import type`).
 - Écritures de l'admin : Server Actions dans `src/lib/admin/actions/*.ts` (« use server ») — toujours `requireAdmin()` + validation Zod, puis `revalidatePath` (admin + blog + accueil + sitemap). Routes du blog en `dynamicParams = true` (un article publié après le build s'affiche à sa première visite).
 - Images : envoi par Server Action (`src/lib/admin/actions/media.ts`), format vérifié par sharp, ré-encodage WebP (EXIF/GPS retirés, 2400 px max), nom généré. Stockage derrière `src/lib/storage` (pilote disque local `STORAGE_DIR`, servi par `/media/[key]`) : à remplacer par R2 / Vercel Blob / disque du VPS à la mise en ligne.
 - Reste à faire avant la mise en ligne : retirer le mode démo et l'export GitHub Pages (`next.config.ts`).
-- Blog : toutes les lectures passent par `src/lib/blog.ts` (fonctions async, mêmes signatures quand Prisma remplacera `posts.placeholder.ts`). URL : `/blog`, `/blog/page/n`, `/blog/categorie/slug(/page/n)`, `/blog/recherche?q=` (noindex). Slugs d'article interdits : `page`, `categorie`, `recherche`. Icône de catégorie = liste fermée (`CategoryIcon`). En base : index (status, publishedAt) et (categoryId, publishedAt), recherche plein texte PostgreSQL « french », compteur de vues pour « Articles populaires », revalidation des pages à chaque publication.
-- Contenu des articles : document JSON Tiptap (colonne JSONB), jamais de HTML brut. Rendu par `RichText` (`src/components/blog/rich-text.tsx`), qui mappe chaque nœud vers un composant. Blocs prévus pour l'éditeur de l'admin : titres, paragraphes, listes, liens, citation, séparateur lotus, `image` (layout full / wide / left / right + légende), `mediaText` (image à gauche ou à droite + texte), `pullQuote` (citation mise en avant), `callout` (encadré). Tout nouveau bloc doit être ajouté aux deux : extension Tiptap de l'admin ET `RichText`.
+- Blog : toutes les lectures passent par `src/lib/blog.ts` (fonctions async, mêmes signatures quand Prisma remplacera `posts.placeholder.ts`). URL : `/blog`, `/blog/page/n`, `/blog/categorie/slug(/page/n)`, `/blog/recherche?q=` (noindex). Slugs d'article interdits : `page`, `categorie`, `recherche`. Icône de catégorie = liste fermée (`CategoryIcon`). En base : index (status, publishedAt) et (categoryId, publishedAt), recherche insensible à la casse et aux accents (collation MySQL `utf8mb4_unicode_ci`), compteur de vues pour « Articles populaires », revalidation des pages à chaque publication.
+- Contenu des articles : document JSON Tiptap (colonne JSON), jamais de HTML brut. Rendu par `RichText` (`src/components/blog/rich-text.tsx`), qui mappe chaque nœud vers un composant. Blocs prévus pour l'éditeur de l'admin : titres, paragraphes, listes, liens, citation, séparateur lotus, `image` (layout full / wide / left / right + légende), `mediaText` (image à gauche ou à droite + texte), `pullQuote` (citation mise en avant), `callout` (encadré). Tout nouveau bloc doit être ajouté aux deux : extension Tiptap de l'admin ET `RichText`.
 
 ## À fournir par l'utilisateur
 - Les vraies photos (Hero, prestations, approche, articles) : pour l'instant ce sont des `ImagePlaceholder`.
@@ -169,4 +169,4 @@ Déjà fait :
 - `prisma7.config.ts` renommé en `prisma.config.ts` (`prisma validate` passe).
 - `dotenv` ajouté aux `devDependencies`.
 - Schéma Prisma complet (12 tables) et première migration `init` appliquée.
-- Base locale de développement : Postgres.app (PostgreSQL 18), base `lyshannti` et rôle `lyshannti` (droit CREATEDB pour la base fantôme de `migrate dev`). Identifiants uniquement dans `.env` (non versionné).
+- Passage à MySQL (2026-12-02) : migrations PostgreSQL remplacées par une migration `init` MySQL. Hébergement : Hostinger (Node.js + MySQL inclus), commande de compilation `npm run build:production` (generate + `migrate deploy` + build). Base locale : à installer (MySQL ou MariaDB) pour développer avec la base ; Postgres.app n'est plus utilisé.

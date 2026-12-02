@@ -1,6 +1,5 @@
-import { PrismaPg } from "@prisma/adapter-pg"
-
 import { PrismaClient } from "@/generated/prisma/client"
+import { createDbAdapter } from "@/lib/db-adapter"
 
 // Client Prisma unique pour toute l'application. Côté serveur uniquement :
 // ne jamais importer ce fichier dans un composant « use client ».
@@ -10,9 +9,7 @@ import { PrismaClient } from "@/generated/prisma/client"
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient }
 
 function createClient() {
-  const connectionString = process.env.DATABASE_URL
-  if (!connectionString) throw new Error("DATABASE_URL n'est pas défini (voir .env.example).")
-  return new PrismaClient({ adapter: new PrismaPg(connectionString) })
+  return new PrismaClient({ adapter: createDbAdapter(process.env.DATABASE_URL) })
 }
 
 export const db = globalForPrisma.prisma ?? createClient()

@@ -15,7 +15,7 @@ import { PASSWORD_MIN_LENGTH } from "@/lib/validations/auth"
 
 const profileSchema = z.object({
   name: z.string().trim().min(2, "Nom trop court.").max(60, "Nom trop long."),
-  email: z.email("E-mail invalide."),
+  email: z.email("E-mail invalide.").max(255, "Adresse e-mail trop longue."),
 })
 
 export async function updateProfile(input: unknown): Promise<ActionResult> {

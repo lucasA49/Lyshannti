@@ -9,15 +9,14 @@
 
 import "dotenv/config"
 import bcrypt from "bcryptjs"
-import { PrismaPg } from "@prisma/adapter-pg"
-
 import { Prisma, PrismaClient } from "../src/generated/prisma/client"
+import { createDbAdapter } from "../src/lib/db-adapter"
 import { demoContacts, demoPosts, demoTags } from "../src/content/admin.placeholder"
 import { categoriesPlaceholder, postsPlaceholder } from "../src/content/posts.placeholder"
 import { siteConfig } from "../src/config/site"
 import { readingMinutes, type RichTextDoc } from "../src/lib/rich-text"
 
-const db = new PrismaClient({ adapter: new PrismaPg(process.env.DATABASE_URL!) })
+const db = new PrismaClient({ adapter: createDbAdapter(process.env.DATABASE_URL) })
 
 const BCRYPT_COST = 12
 
