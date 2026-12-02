@@ -41,14 +41,16 @@ function SplitHero({
       <Container className="relative grid gap-10 py-12 sm:py-16 lg:static lg:min-h-[30rem] xl:min-h-[32rem] lg:grid-cols-2 lg:items-center lg:py-20">
         {/* Sur desktop, le texte s'arrête avant la photo (largeur = début de la
             photo - marge gauche du Container - espace de respiration). */}
-        <div className="relative max-w-xl lg:max-w-[calc(44vw_-_3.5rem)] xl:max-w-[calc(43vw_-_max(0rem,_50vw_-_36rem)_-_3.5rem)] 2xl:max-w-[calc(49vw_-_max(0rem,_50vw_-_36rem)_-_3.5rem)]">
+        <div className="relative min-w-0 max-w-xl lg:max-w-[calc(44vw_-_3.5rem)] xl:max-w-[calc(43vw_-_max(0rem,_50vw_-_36rem)_-_3.5rem)] 2xl:max-w-[calc(49vw_-_max(0rem,_50vw_-_36rem)_-_3.5rem)]">
           <p className="text-sm font-semibold tracking-[0.2em] text-plum/80 uppercase">
             {eyebrow}
           </p>
           <h1
             id={id}
             className={cn(
-              "mt-2 font-heading text-4xl leading-tight font-semibold text-plum italic sm:text-5xl lg:text-[2.75rem] xl:text-[2.85rem] 2xl:text-[3.25rem]",
+              // text-balance : lignes équilibrées ; break-words : un mot très long
+              // (nom de catégorie saisi dans l'admin) passe à la ligne au lieu de déborder.
+              "mt-2 font-heading text-4xl leading-tight text-balance break-words font-semibold text-plum italic sm:text-5xl lg:text-[2.75rem] xl:text-[2.85rem] 2xl:text-[3.25rem]",
               titleClassName
             )}
           >

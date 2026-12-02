@@ -25,7 +25,7 @@ export default function PrestationsPage() {
           <>
             Des soins pour{" "}
             <br className="hidden sm:block" />
-            votre bien-être
+            votre <span className="whitespace-nowrap">bien-être</span>
           </>
         }
         description={soinsIntro}

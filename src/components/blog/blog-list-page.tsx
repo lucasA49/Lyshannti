@@ -30,7 +30,7 @@ async function BlogListPage({ categorySlug, page = 1 }: { categorySlug?: string;
           <>
             Conseils, inspiration{" "}
             <br className="hidden sm:block" />
-            et bien-être
+            et <span className="whitespace-nowrap">bien-être</span>
           </>
         )
       }
