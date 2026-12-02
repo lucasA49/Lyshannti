@@ -33,11 +33,12 @@ function Hero() {
             id="hero-title"
             className="font-heading text-4xl leading-[1.1] font-semibold text-plum italic sm:text-5xl xl:text-6xl"
           >
-            Je t'acompagne{" "}
-            <br />
-vers ton alignement <br /> et ta lumiere          </h1>
+            Je t’accompagne <br />
+            vers ton alignement <br />
+            et ta lumière
+          </h1>
           <p className="mt-5 max-w-md text-lg text-plum/80">
-            Des  uniques et personnalisées pour révéler votre beauté.
+            Des soins uniques et personnalisés pour révéler votre beauté.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link
