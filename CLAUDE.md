@@ -169,4 +169,4 @@ Déjà fait :
 - `prisma7.config.ts` renommé en `prisma.config.ts` (`prisma validate` passe).
 - `dotenv` ajouté aux `devDependencies`.
 - Schéma Prisma complet (12 tables) et première migration `init` appliquée.
-- Passage à MySQL (2026-12-02) : migrations PostgreSQL remplacées par une migration `init` MySQL. Hébergement : Hostinger (Node.js + MySQL inclus), commande de compilation `npm run build:production` (generate + `migrate deploy` + build). Base locale : à installer (MySQL ou MariaDB) pour développer avec la base ; Postgres.app n'est plus utilisé.
+- Passage à MySQL (2026-12-02) : migrations PostgreSQL remplacées par une migration `init` MySQL. Hébergement : Hostinger (Node.js + MySQL inclus), commande de compilation `npm run build:production` (generate + `migrate deploy` + `next build --webpack` : Turbopack ne peut pas lancer le processus Node de PostCSS sur Hostinger). Tailwind via `postcss.config.mjs` (`@tailwindcss/postcss`). Base locale : à installer (MySQL ou MariaDB) pour développer avec la base ; Postgres.app n'est plus utilisé.
