@@ -37,7 +37,6 @@ function BlogShell({
         eyebrow="Blog"
         title={title}
         description={description}
-        imageLabel="Bougie dorée, lys rose, galets et flacon d'huile"
       />
 
       <Container className="py-10 sm:py-12">

@@ -1,13 +1,13 @@
 import Image, { type StaticImageData } from "next/image"
 import { cn } from "cn"
 
-import { ImagePlaceholder } from "@/components/ui/image-placeholder"
 import { LotusIcon } from "@/components/brand/lotus-icon"
 import { Container } from "@/components/layout/container"
 
-// En-tête des pages intérieures avec photo : surtitre, titre (h1), description,
-// et photo à droite bordée d'un arc doré (sous le texte sur mobile et tablette).
-// Sans `image`, un cadre provisoire décrit la photo attendue (`imageLabel`).
+// En-tête des pages intérieures : surtitre, titre (h1), description.
+// Avec `image` (+ `imageLabel` pour le texte alternatif) : photo à droite bordée
+// d'un arc doré (sous le texte sur mobile et tablette). Sans `image` : en-tête
+// texte seul, sans cadre.
 function SplitHero({
   id,
   eyebrow,
@@ -22,7 +22,8 @@ function SplitHero({
   title: React.ReactNode
   description: string
   image?: StaticImageData
-  imageLabel: string
+  /** Texte alternatif de la photo (obligatoire avec `image`). */
+  imageLabel?: string
   /** Pour ajuster la taille d'un titre long. */
   titleClassName?: string
 }) {
@@ -38,10 +39,22 @@ function SplitHero({
 
       {/* Sur desktop, le Container n'est plus `relative` : la photo se place
           alors contre le bord droit de la section. */}
-      <Container className="relative grid gap-10 py-12 sm:py-16 lg:static lg:min-h-[30rem] xl:min-h-[32rem] lg:grid-cols-2 lg:items-center lg:py-20">
+      <Container
+        className={cn(
+          "relative py-12 sm:py-16 lg:py-20",
+          image && "grid gap-10 lg:static lg:min-h-[30rem] xl:min-h-[32rem] lg:grid-cols-2 lg:items-center"
+        )}
+      >
         {/* Sur desktop, le texte s'arrête avant la photo (largeur = début de la
             photo - marge gauche du Container - espace de respiration). */}
-        <div className="relative min-w-0 max-w-xl lg:max-w-[calc(44vw_-_3.5rem)] xl:max-w-[calc(43vw_-_max(0rem,_50vw_-_36rem)_-_3.5rem)] 2xl:max-w-[calc(49vw_-_max(0rem,_50vw_-_36rem)_-_3.5rem)]">
+        <div
+          className={cn(
+            "relative min-w-0",
+            image
+              ? "max-w-xl lg:max-w-[calc(44vw_-_3.5rem)] xl:max-w-[calc(43vw_-_max(0rem,_50vw_-_36rem)_-_3.5rem)] 2xl:max-w-[calc(49vw_-_max(0rem,_50vw_-_36rem)_-_3.5rem)]"
+              : "max-w-3xl"
+          )}
+        >
           <p className="text-sm font-semibold tracking-[0.2em] text-plum/80 uppercase">
             {eyebrow}
           </p>
@@ -66,11 +79,11 @@ function SplitHero({
         {/* Une seule photo : carte arrondie sous le texte sur mobile et tablette ;
             sur desktop, collée à droite et ouverte par un arc doré qui descend
             en douceur du haut vers le bas (comme la maquette). */}
-        <div className="relative aspect-4/3 overflow-hidden rounded-3xl border-2 border-gold/70 shadow-lg shadow-plum/15 sm:aspect-video lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[56%] xl:w-[57%] lg:rounded-none lg:rounded-tl-[22%_100%] lg:border-0 lg:border-l-[3px] lg:border-gold lg:shadow-none 2xl:w-[51%]">
-          {image ? (
+        {image && (
+          <div className="relative aspect-4/3 overflow-hidden rounded-3xl border-2 border-gold/70 shadow-lg shadow-plum/15 sm:aspect-video lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[56%] xl:w-[57%] lg:rounded-none lg:rounded-tl-[22%_100%] lg:border-0 lg:border-l-[3px] lg:border-gold lg:shadow-none 2xl:w-[51%]">
             <Image
               src={image}
-              alt={imageLabel}
+              alt={imageLabel ?? ""}
               fill
               sizes="(min-width: 1024px) 57vw, 100vw"
               placeholder="blur"
@@ -78,10 +91,8 @@ function SplitHero({
               fetchPriority="high"
               className="object-cover object-[55%_center] lg:object-[60%_top]"
             />
-          ) : (
-            <ImagePlaceholder label={imageLabel} className="size-full" />
-          )}
-        </div>
+          </div>
+        )}
       </Container>
     </section>
   )

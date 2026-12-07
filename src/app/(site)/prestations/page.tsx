@@ -29,7 +29,6 @@ export default function PrestationsPage() {
           </>
         }
         description={soinsIntro}
-        imageLabel="Serviette roulée, lys rose, flacons d'huile, galet et bougie"
       />
       <BenefitsSection />
       <SessionQuote />
