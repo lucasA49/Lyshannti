@@ -7,7 +7,8 @@
     "build": "prisma generate && node scripts/migrate.mjs && next build --webpack",
     "start": "next start",
     "lint": "eslint",
-    "db:seed": "prisma db seed"
+    "db:seed": "prisma db seed",
+    "admin:reset-password": "tsx scripts/reset-admin-password.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

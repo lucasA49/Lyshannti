@@ -1,12 +1,14 @@
+import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { cn } from "cn"
 
 import { buttonVariants } from "@/components/ui/button-variants"
-import { ImagePlaceholder } from "@/components/ui/image-placeholder"
 import { LotusIcon } from "@/components/brand/lotus-icon"
 import { Container } from "@/components/layout/container"
 import { siteConfig } from "@/config/site"
+
+import approachImage from "@/assets/images/approach-harmonie.webp"
 
 function ApproachSection() {
   return (
@@ -28,10 +30,16 @@ function ApproachSection() {
             className="absolute -inset-3 rounded-[50%] border border-gold/60"
           />
           <div className="overflow-hidden rounded-[50%] border-2 border-gold">
-            <ImagePlaceholder
-              label="Bougie, serviette roulée, huile et orchidée rose"
-              className="aspect-5/4"
-            />
+            <div className="relative aspect-5/4">
+              <Image
+                src={approachImage}
+                alt="Trois cercles de lumière dorée réunissant le corps, l’âme et l’esprit au-dessus d’un lotus sur l’eau"
+                fill
+                sizes="(min-width: 1280px) 460px, (min-width: 768px) 38vw, 320px"
+                placeholder="blur"
+                className="object-cover object-[50%_45%]"
+              />
+            </div>
           </div>
         </div>
 
@@ -43,12 +51,11 @@ function ApproachSection() {
             id="approach-title"
             className="mt-3 font-heading text-3xl text-blush sm:text-4xl"
           >
-            Une approche globale du bien-être
+            L'harmonie entre le corps, l'ame et l'esprit
           </h2>
           <p className="mt-5 text-blush/85">
-            Écoute, expertise et personnalisation sont au cœur de chaque
-            accompagnement, pour vous offrir une expérience unique, alliant
-            beauté, détente et confiance en soi.
+           Écoute, expertise et personnalisation sont au cœur de chaque accompagnement, pour vous offrir un espace de reconnexion <br /> à vous-même, d'harmonisation et de cheminement intérieur.
+
           </p>
           <Link
             href="/a-propos"

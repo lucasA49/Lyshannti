@@ -29,7 +29,18 @@ const defaults: PublicSettings = {
 export async function getPublicSettings(): Promise<PublicSettings> {
   if (!process.env.DATABASE_URL) return defaults
   const { db } = await import("@/lib/db")
-  const row = await db.setting.findUnique({ where: { id: 1 } })
+  // Le pied de page et l'en-tête de CHAQUE page lisent ces paramètres : une base
+  // momentanément injoignable (quota de connexions Hostinger, coupure…) ne doit pas
+  // faire planter tout le site. On affiche alors les valeurs par défaut.
+  let row
+  try {
+    row = await db.setting.findUnique({ where: { id: 1 } })
+  } catch (error) {
+    // Avertissement (pas console.error) : la page fonctionne, ce n'est pas un plantage.
+    const reason = error instanceof Error ? error.message.split("\n").filter(Boolean).at(-1) : String(error)
+    console.warn(`[site-settings] Base injoignable, valeurs par défaut utilisées (${reason?.trim()})`)
+    return defaults
+  }
   if (!row) return defaults
   return {
     tagline: row.tagline,

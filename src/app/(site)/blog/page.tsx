@@ -8,7 +8,7 @@ import { BLOG_DESCRIPTION, BlogListPage } from "@/components/blog/blog-list-page
 export const revalidate = 300;
 
 export const metadata: Metadata = pageMetadata({
-  title: "Le blog : conseils, inspiration et bien-être",
+  title: "Le blog : Entre conscience et éveil intérieur",
   description: BLOG_DESCRIPTION,
   path: "/blog",
 });

@@ -1,6 +1,9 @@
-import { ImagePlaceholder } from "@/components/ui/image-placeholder"
+import Image from "next/image"
+
 import { Container } from "@/components/layout/container"
 import { SectionTitle } from "@/components/layout/section-title"
+
+import portrait from "@/assets/images/portrait-mon-histoire.webp"
 
 function StorySection() {
   return (
@@ -8,17 +11,29 @@ function StorySection() {
       <Container>
         <SectionTitle id="story-title" title="Mon histoire" />
         <div className="mt-10 grid items-center gap-8 md:grid-cols-2 lg:gap-14">
-          <div className="overflow-hidden rounded-3xl border border-gold/30 shadow-md shadow-plum/10">
-            <ImagePlaceholder
-              label="Serviette roulée, lys rose, galets, flacons d'huile et bougie"
-              className="aspect-video w-full"
+          {/* Photo en portrait : largeur limitée pour ne pas dominer le texte. */}
+          <div className="relative mx-auto aspect-4/5 w-full max-w-sm overflow-hidden rounded-3xl border border-gold/30 shadow-md shadow-plum/10 md:max-w-md">
+            <Image
+              src={portrait}
+              alt="Portrait de la fondatrice de Lyshannti, le regard levé vers la lumière"
+              fill
+              sizes="(min-width: 768px) 448px, (min-width: 640px) 384px, 100vw"
+              placeholder="blur"
+              className="object-cover object-[50%_35%]"
             />
           </div>
           <p className="text-lg leading-relaxed text-plum/85">
-            Lyshannti est née de la passion pour le soin, la beauté naturelle et
-            le bien-être global. Mon objectif est de vous offrir un espace où
-            écoute, expertise et douceur se rencontrent, pour des prestations
-            qui vous ressemblent et répondent à vos besoins.
+            Je ne suis pas arrivée ici par hasard. <br />
+
+J’ai beaucoup traversé, beaucoup déconstruit, beaucoup ressenti… et surtout, <br /> j’ai appris à revenir à moi.
+
+Et quelque part, <br /> au milieu de tout ce que j’ai vécu, j’ai fini par me retrouver. <br />
+
+C’est avec beaucoup d’amour et énormément d’humilité que j’ai choisi d’accompagner à mon tour. 🤍 <br />
+
+Si tu es arrivé(e) jusqu’ici, peut-être que ton propre chemin avait quelque chose à te montrer. ✨
+<br />
+Bienvenue dans mon univers. 🌟
           </p>
         </div>
       </Container>

@@ -1,13 +1,18 @@
+import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, Mail } from "lucide-react"
 import { cn } from "cn"
 
 import { buttonVariants } from "@/components/ui/button-variants"
-import { ImagePlaceholder } from "@/components/ui/image-placeholder"
 import { LotusIcon } from "@/components/brand/lotus-icon"
 import { Container } from "@/components/layout/container"
 
-const imageLabel = "Lys rose, bougie et huile de soin sur des serviettes"
+import heroImage from "@/assets/images/hero-lotus.webp"
+
+const imageAlt = "Lotus lumineux sur l’eau entre deux mains bienveillantes, entouré de cristaux et d’une bougie"
+
+// Photo affichée uniquement sur tablette, sous le texte (ni sur mobile ni sur ordinateur).
+// Chargement différé : masquée, elle n'est pas téléchargée.
 
 function Hero() {
   return (
@@ -15,14 +20,6 @@ function Hero() {
       aria-labelledby="hero-title"
       className="relative overflow-hidden bg-linear-to-br from-blush/70 via-background to-blush/50"
     >
-      {/* Grande photo à droite sur desktop, bordée d'un arc doré. */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-y-0 right-0 hidden w-[50%] overflow-hidden 2xl:w-[42%] border-l-[3px] border-gold [border-radius:50%_0_0_50%/100%_0_0_100%] lg:block"
-      >
-        <ImagePlaceholder label={imageLabel} className="size-full" />
-      </div>
-
       <LotusIcon
         className="pointer-events-none absolute -bottom-6 -left-10 hidden h-40 w-64 text-gold/25 lg:block"
       />
@@ -34,12 +31,10 @@ function Hero() {
             className="font-heading text-4xl leading-[1.1] font-semibold text-plum italic sm:text-5xl xl:text-6xl"
           >
             Je t’accompagne <br />
-            vers ton alignement <br />
-            et ta lumière
+            vers ton essence véritable <br />
           </h1>
           <p className="mt-5 max-w-md text-lg text-plum/80">
-            Des soins uniques et personnalisés pour révéler votre beauté.
-          </p>
+Des mots pour réfléchir, des clés pour avance  <br />et de la lumière pour cheminer     </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link
               href="/prestations"
@@ -58,9 +53,19 @@ function Hero() {
           </div>
         </div>
 
-        {/* Sur mobile et tablette, la photo passe sous le texte. */}
-        <div className="overflow-hidden rounded-t-[10rem] rounded-b-3xl border-2 border-gold/80 lg:hidden">
-          <ImagePlaceholder label={imageLabel} className="aspect-4/3 w-full sm:aspect-video" />
+        {/* Sur tablette, la photo passe sous le texte ; masquée sur mobile. */}
+        <div className="hidden overflow-hidden rounded-t-[10rem] rounded-b-3xl border-2 border-gold/80 sm:block lg:hidden">
+          <div className="relative aspect-4/3 w-full sm:aspect-video">
+            <Image
+              src={heroImage}
+              alt={imageAlt}
+              fill
+              sizes="100vw"
+              fetchPriority="high"
+              placeholder="blur"
+              className="object-cover"
+            />
+          </div>
         </div>
       </Container>
     </section>

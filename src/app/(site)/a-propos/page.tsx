@@ -9,7 +9,7 @@ import { SplitHero } from "@/components/layout/split-hero";
 import heroImage from "@/assets/images/a-propos-hero.webp";
 
 const description =
-  "Une approche bienveillante et personnalisée de la beauté et du bien-être, pour révéler votre beauté naturelle.";
+  "Un univers guidé par l’écoute, l’amour et l’envie profonde d’accompagner chacun sur son chemin.";
 
 export const metadata: Metadata = pageMetadata({
   title: "À propos",

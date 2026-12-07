@@ -9,22 +9,22 @@ export type Service = {
 
 export const services: Service[] = [
   {
-    slug: "soin-du-visage",
-    title: "Soin du énergetique et Médiomique ",
-    excerpt: "Un soin sur-mesure pour une peau éclatante et revitalisée.",
+    slug: "soin-médiumnique",
+    title: "Soin du énergetique et Médiumique ",
+    excerpt: "Un espace de re connexion à soi, ou l’on vient libérer, re harmoniser et accueillir plus de clarté pour avancer avec légèretée et authenticité",
     imageAlt: "Femme détendue avec un masque de soin sur le visage",
   },
   {
-    slug: "soin-du-corps",
+    slug: "soin-guidance",
     title: "Guidance",
     excerpt:
-      "Une parenthèse de détente pour relâcher les tensions et se ressourcer.",
+      "Accueillir les messages, mettre en lumiere ce qui a besoin de l’être, recevoir des clés de compréhension et se laisser guider vers ce qui résonne profondément en soi",
     imageAlt: "Massage relaxant du dos",
   },
   {
     slug: "accompagnement-personnalise",
     title: "Accompagnement personnalisé",
-    excerpt: "Un suivi adapté à vos besoins et à vos objectifs.",
+    excerpt: "Vous accueillir pleinement, dans ce que vous êtes et ce que vous traversez, être à l’écoute de vos besoins et vous accompagner avec douceur sur votre propre chemin.",
     imageAlt: "Bougie, serviettes et lys roses",
   },
 ]

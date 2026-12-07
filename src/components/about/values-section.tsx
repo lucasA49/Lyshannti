@@ -7,22 +7,22 @@ import { SectionTitle } from "@/components/layout/section-title"
 const values = [
   {
     title: "Écoute",
-    text: "Des besoins uniques et une attention sincère.",
+    text: "Prendre le temps de vous entendre, au-delà des mots.",
     icon: <Heart strokeWidth={1.3} className="size-7" />,
   },
   {
     title: "Authenticité",
-    text: "Une approche vraie et bienveillante.",
+    text: "Chaque histoire mérite d'être entendue, chaque ressenti d'être accueilli",
     icon: <LotusIcon strokeWidth={2} className="h-6 w-9" />,
   },
   {
     title: "Bienveillance",
-    text: "Un espace de confiance et de détente.",
+    text: "Un espace de confiance et sacré.",
     icon: <Sparkles strokeWidth={1.3} className="size-7" />,
   },
   {
     title: "Expertise",
-    text: "Des soins de qualité, adaptés à vos objectifs.",
+    text: "Des soins de qualité, adaptés à vous.",
     icon: <Gem strokeWidth={1.3} className="size-7" />,
   },
 ]

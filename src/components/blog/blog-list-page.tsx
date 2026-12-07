@@ -5,7 +5,7 @@ import { Pagination } from "@/components/blog/pagination"
 import { getCategories, getCategory, getPopularPosts, getPosts } from "@/lib/blog"
 
 export const BLOG_DESCRIPTION =
-  "Retrouvez nos articles, astuces et conseils pour prendre soin de vous, naturellement et au quotidien."
+  "Des réflexions, des inspirations et des partages pour nourrir votre cheminement intérieur et approfondir votre connaissance de vous-même."
 
 // Rendu d'une page de liste : /blog, /blog/page/n, /blog/categorie/x(/page/n).
 async function BlogListPage({ categorySlug, page = 1 }: { categorySlug?: string; page?: number }) {
@@ -28,9 +28,9 @@ async function BlogListPage({ categorySlug, page = 1 }: { categorySlug?: string;
           category.name
         ) : (
           <>
-            Conseils, inspiration{" "}
+            Entre conscience {" "}
             <br className="hidden sm:block" />
-            et <span className="whitespace-nowrap">bien-être</span>
+            et <span className="whitespace-nowrap">éveil intérieur</span>
           </>
         )
       }
