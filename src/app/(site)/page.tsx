@@ -38,7 +38,7 @@ const structuredData = {
       "@id": `${siteConfig.url}/#organization`,
       name: siteConfig.name,
       url: `${siteConfig.url}/`,
-      logo: `${siteConfig.url}/icon.svg`,
+      logo: `${siteConfig.url}/icon-512.png`,
       slogan: siteConfig.tagline,
     },
   ],

@@ -37,7 +37,12 @@ export const metadata: Metadata = {
     images: [ogImage.url],
   },
   icons: {
-    // URL absolue : Next ne préfixe pas le basePath des icônes déclarées ici.
+    // URL absolues : Next ne préfixe pas le basePath des icônes déclarées ici.
+    // Favicon = logo Lyshannti (PNG générés depuis public/logo.svg).
+    icon: [
+      { url: `${siteConfig.url}/favicon-48.png`, sizes: "48x48", type: "image/png" },
+      { url: `${siteConfig.url}/icon-192.png`, sizes: "192x192", type: "image/png" },
+    ],
     apple: `${siteConfig.url}/apple-touch-icon.png`,
   },
   // La démo et les environnements de test ne doivent pas être indexés.
