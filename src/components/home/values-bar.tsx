@@ -6,22 +6,22 @@ import { Container } from "@/components/layout/container"
 const values = [
   {
     title: "Qualité",
-    text: "Des produits de haute qualité",
+    text: "Un accompagnement réalisé avec attention, authenticité et engagement.",
     icon: <Gem strokeWidth={1.3} className="size-7" />,
   },
   {
     title: "Bien-être",
-    text: "Une approche douce et personnalisée",
+    text: "Favoriser l’harmonie énergétique et la reconnexion à soi.",
     icon: <LotusIcon strokeWidth={2} className="h-6 w-9" />,
   },
   {
     title: "Écoute",
-    text: "Vos besoins au cœur de notre attention",
+    text: "Un espace de confiance où chaque parole et chaque ressenti ont leur place.",
     icon: <Heart strokeWidth={1.3} className="size-7" />,
   },
   {
-    title: "Résultats",
-    text: "Une beauté qui vous ressemble",
+    title: "Évolution",
+    text: "Vous accompagner vers plus de clarté, de légèreté et d’équilibre intérieur.",
     icon: <Leaf strokeWidth={1.3} className="size-7" />,
   },
 ]
@@ -34,7 +34,7 @@ function ValuesBar() {
           {values.map((value) => (
             <li
               key={value.title}
-              className="flex items-center gap-4 lg:justify-center lg:px-6"
+              className="flex items-start gap-4 lg:justify-center lg:px-6"
             >
               <span
                 aria-hidden="true"

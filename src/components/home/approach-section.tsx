@@ -51,10 +51,10 @@ function ApproachSection() {
             id="approach-title"
             className="mt-3 font-heading text-3xl text-blush sm:text-4xl"
           >
-            L'harmonie entre le corps, l'ame et l'esprit
+            L’harmonie entre le corps, l’âme et l’esprit
           </h2>
           <p className="mt-5 text-blush/85">
-           Écoute, expertise et personnalisation sont au cœur de chaque accompagnement, pour vous offrir un espace de reconnexion <br /> à vous-même, d'harmonisation et de cheminement intérieur.
+           Écoute, expertise et personnalisation sont au cœur de chaque accompagnement, pour vous offrir un espace de reconnexion <br /> à vous-même, d’harmonisation et de cheminement intérieur.
 
           </p>
           <Link

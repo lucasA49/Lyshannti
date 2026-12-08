@@ -9,16 +9,17 @@ export type Service = {
 
 export const services: Service[] = [
   {
-    slug: "soin-médiumnique",
-    title: "Soin du énergetique et Médiumique ",
-    excerpt: "Un espace de re connexion à soi, ou l’on vient libérer, re harmoniser et accueillir plus de clarté pour avancer avec légèretée et authenticité",
+    slug: "soin-mediumnique",
+    title: "Soin énergétique et médiumnique",
+    excerpt:
+      "Un espace de reconnexion à soi, où l’on vient libérer, réharmoniser et accueillir plus de clarté pour avancer avec légèreté et authenticité.",
     imageAlt: "Femme détendue avec un masque de soin sur le visage",
   },
   {
     slug: "soin-guidance",
     title: "Guidance",
     excerpt:
-      "Accueillir les messages, mettre en lumiere ce qui a besoin de l’être, recevoir des clés de compréhension et se laisser guider vers ce qui résonne profondément en soi",
+      "Accueillir les messages, mettre en lumière ce qui a besoin de l’être, recevoir des clés de compréhension et se laisser guider vers ce qui résonne profondément en soi.",
     imageAlt: "Massage relaxant du dos",
   },
   {

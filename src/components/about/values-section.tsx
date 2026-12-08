@@ -12,7 +12,7 @@ const values = [
   },
   {
     title: "Authenticité",
-    text: "Chaque histoire mérite d'être entendue, chaque ressenti d'être accueilli",
+    text: "Chaque histoire mérite d'être entendue, chaque ressenti d'être accueilli.",
     icon: <LotusIcon strokeWidth={2} className="h-6 w-9" />,
   },
   {
