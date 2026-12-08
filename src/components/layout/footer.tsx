@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { Lock } from "lucide-react"
 
 import { Logo } from "@/components/brand/logo"
 import {
@@ -57,9 +58,23 @@ async function Footer() {
 
       <Container>
         <div className="flex flex-col items-center gap-3 border-t border-blush/15 py-6 text-xs text-blush/70 sm:flex-row sm:justify-between">
-          <p>
-            © {new Date().getFullYear()} {siteConfig.name}. Tous droits
-            réservés.
+          <p className="flex items-center gap-2">
+            <span>
+              © {new Date().getFullYear()} {siteConfig.name}. Tous droits
+              réservés.
+            </span>
+            {/* Accès discret à la connexion de l'admin (presque invisible, mais
+                atteignable au clavier et nommé pour les lecteurs d'écran). */}
+            <Link
+              href="/admin/connexion/"
+              prefetch={false}
+              rel="nofollow"
+              aria-label="Espace administration"
+              title="Espace administration"
+              className="inline-flex size-6 items-center justify-center rounded-sm text-blush/25 outline-none transition-colors hover:text-gold focus-visible:text-gold focus-visible:ring-3 focus-visible:ring-ring/60"
+            >
+              <Lock aria-hidden="true" className="size-3" />
+            </Link>
           </p>
           <p>
             Réalisé avec  {" "}
