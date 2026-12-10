@@ -6,6 +6,7 @@
 import { headers } from "next/headers"
 import { revalidatePath } from "next/cache"
 
+import { purgeExpiredContacts } from "@/lib/contact-retention"
 import { db } from "@/lib/db"
 import { sendEmail } from "@/lib/email"
 import { rateLimit } from "@/lib/rate-limit"
@@ -33,6 +34,7 @@ export async function submitContact(input: unknown, honeypot: string): Promise<C
 
   try {
     await db.contact.create({ data: { name, email, phone: phone || null, subject, message } })
+    await purgeExpiredContacts()
     revalidatePath("/admin", "layout")
 
     const settings = await db.setting.findUnique({ where: { id: 1 }, select: { notificationEmail: true } })

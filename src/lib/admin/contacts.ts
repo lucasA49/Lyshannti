@@ -4,7 +4,7 @@
 // alors côté serveur (searchParams), avec un index sur (status, createdAt).
 //
 // Règle RGPD décidée : suppression automatique 12 mois après la demande
-// (tâche planifiée), indiquée dans la politique de confidentialité.
+// (src/lib/contact-retention.ts), indiquée dans la politique de confidentialité.
 
 import { demoContacts } from "@/content/admin.placeholder"
 import type { ContactStatus } from "@/lib/admin/dashboard"

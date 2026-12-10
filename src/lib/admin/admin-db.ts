@@ -9,6 +9,7 @@ import type { DashboardData, SeoIssue } from "@/lib/admin/dashboard"
 import type { MediaItem } from "@/lib/admin/media"
 import type { SiteSettings } from "@/components/admin/settings/settings-form"
 import type { AdminCategory, AdminTag } from "@/lib/admin/taxonomy"
+import { purgeExpiredContacts } from "@/lib/contact-retention"
 import { db } from "@/lib/db"
 import type { RichTextDoc, RichTextNode } from "@/lib/rich-text"
 
@@ -102,6 +103,7 @@ export async function getDashboardData(): Promise<DashboardData> {
 }
 
 export async function getContacts(): Promise<ContactRecord[]> {
+  await purgeExpiredContacts()
   const rows = await db.contact.findMany({ orderBy: { createdAt: "desc" } })
   return rows.map(toContactRecord)
 }
