@@ -5,7 +5,7 @@ import { cn } from "cn"
 
 import { buttonVariants } from "@/components/ui/button-variants"
 import { Container } from "@/components/layout/container"
-import lysImage from "@/assets/images/a-propos-lys.webp"
+import lysImage from "@/assets/images/lys-blanc.webp"
 
 function QuoteBanner() {
   return (

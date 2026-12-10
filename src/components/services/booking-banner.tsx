@@ -1,12 +1,13 @@
+import Image from "next/image"
 import Link from "next/link"
 import { CalendarDays } from "lucide-react"
 import { cn } from "cn"
 
 import { buttonVariants } from "@/components/ui/button-variants"
-import { ImagePlaceholder } from "@/components/ui/image-placeholder"
 import { LotusIcon } from "@/components/brand/lotus-icon"
 import { Container } from "@/components/layout/container"
 import { siteConfig } from "@/config/site"
+import lysImage from "@/assets/images/lys-blanc.webp"
 
 function BookingBanner() {
   return (
@@ -17,10 +18,16 @@ function BookingBanner() {
     >
       <Container>
         <div className="on-dark grid overflow-hidden rounded-3xl bg-linear-to-r from-plum to-[color-mix(in_oklch,#211325_85%,#eed8d4)] text-blush shadow-lg shadow-plum/20 md:grid-cols-[1fr_2fr] lg:grid-cols-[1fr_2fr_auto]">
-          <ImagePlaceholder
-            label="Lys roses en fleurs"
-            className="aspect-video md:aspect-auto md:min-h-56"
-          />
+          <div className="relative aspect-video md:aspect-auto md:min-h-56">
+            <Image
+              src={lysImage}
+              alt="Fleur de lys blanc baignée de soleil"
+              fill
+              placeholder="blur"
+              sizes="(min-width: 1024px) 380px, (min-width: 768px) 33vw, 100vw"
+              className="object-cover object-[50%_40%]"
+            />
+          </div>
 
           <div className="px-6 py-10 text-center sm:px-10">
             <h2
