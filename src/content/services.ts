@@ -1,9 +1,16 @@
 // Prestations mises en avant sur l'accueil.
-// `imageAlt` décrit la photo attendue, en attendant les vraies images.
+// `imageAlt` décrit la photo (ou la photo attendue tant que `image` est absent).
+import type { StaticImageData } from "next/image"
+
+import guidanceImage from "@/assets/images/prestation-guidance.webp"
+
 export type Service = {
   slug: string
   title: string
   excerpt: string
+  image?: StaticImageData
+  /** Cadrage de la photo dans la carte (object-position). */
+  imagePosition?: string
   imageAlt: string
 }
 
@@ -20,7 +27,9 @@ export const services: Service[] = [
     title: "Guidance",
     excerpt:
       "Accueillir les messages, mettre en lumière ce qui a besoin de l’être, recevoir des clés de compréhension et se laisser guider vers ce qui résonne profondément en soi.",
-    imageAlt: "Massage relaxant du dos",
+    image: guidanceImage,
+    imagePosition: "50% 72%",
+    imageAlt: "Cartes fleuries, bougie, lavande et quartz rose posés sur un plaid au coucher du soleil",
   },
   {
     slug: "accompagnement-personnalise",

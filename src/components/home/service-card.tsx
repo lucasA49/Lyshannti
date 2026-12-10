@@ -1,3 +1,4 @@
+import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { cn } from "cn"
@@ -10,7 +11,21 @@ import type { Service } from "@/content/services"
 function ServiceCard({ service }: { service: Service }) {
   return (
     <article className="flex flex-col overflow-hidden rounded-2xl border border-gold/25 bg-white/70 shadow-lg shadow-plum/5 transition-shadow hover:shadow-xl hover:shadow-plum/10">
-      <ImagePlaceholder label={service.imageAlt} className="aspect-16/9" />
+      {service.image ? (
+        <div className="relative aspect-16/9 overflow-hidden">
+          <Image
+            src={service.image}
+            alt={service.imageAlt}
+            fill
+            placeholder="blur"
+            sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
+            className="object-cover"
+            style={{ objectPosition: service.imagePosition }}
+          />
+        </div>
+      ) : (
+        <ImagePlaceholder label={service.imageAlt} className="aspect-16/9" />
+      )}
 
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <div className="flex flex-1 gap-3 pb-5">

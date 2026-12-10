@@ -1,20 +1,27 @@
+import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { cn } from "cn"
 
 import { buttonVariants } from "@/components/ui/button-variants"
-import { ImagePlaceholder } from "@/components/ui/image-placeholder"
 import { Container } from "@/components/layout/container"
+import lysImage from "@/assets/images/a-propos-lys.webp"
 
 function QuoteBanner() {
   return (
     <section aria-label="Notre promesse" className="pb-16 sm:pb-20">
       <Container>
         <div className="on-dark grid overflow-hidden rounded-3xl bg-linear-to-br from-plum to-[color-mix(in_oklch,#211325_85%,#eed8d4)] text-blush shadow-lg shadow-plum/20 md:grid-cols-[2fr_3fr]">
-          <ImagePlaceholder
-            label="Lys rose, serviette roulée et bougie dorée"
-            className="aspect-video md:aspect-auto md:min-h-64"
-          />
+          <div className="relative aspect-video md:aspect-auto md:min-h-64">
+            <Image
+              src={lysImage}
+              alt="Fleur de lys blanc baignée de soleil"
+              fill
+              placeholder="blur"
+              sizes="(min-width: 1152px) 460px, (min-width: 768px) 40vw, 100vw"
+              className="object-cover object-[50%_40%]"
+            />
+          </div>
 
           <div className="flex flex-col items-center justify-center gap-8 px-6 py-12 text-center sm:px-10 md:flex-row md:gap-12 md:text-left">
             <span aria-hidden="true" className="hidden h-28 w-px shrink-0 bg-gold/70 md:block" />
