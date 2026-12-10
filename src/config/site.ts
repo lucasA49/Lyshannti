@@ -9,7 +9,7 @@ export const siteConfig = {
   // pas en production sur son domaine définitif (la démo ne doit pas être indexée).
   indexable: process.env.NEXT_PUBLIC_SITE_INDEXABLE === "true",
   locale: "fr_FR",
-  tagline: "L'élégance du bien-être",
+  tagline: "Un espace pour se retrouver, se comprendre et avancer",
   description:
     "Des prestations uniques et personnalisées pour révéler votre beauté naturelle.",
   nav: [
