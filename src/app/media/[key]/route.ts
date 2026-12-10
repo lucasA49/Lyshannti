@@ -1,6 +1,6 @@
 import { STORAGE_KEY_PATTERN, storage } from "@/lib/storage";
 
-// Sert les images de la bibliothèque (stockage local). Les noms de fichiers sont
+// Sert les images de la bibliothèque (stockage en base ou sur disque). Les noms de fichiers sont
 // générés par le serveur et ne changent jamais : mise en cache longue durée.
 export async function GET(_request: Request, { params }: { params: Promise<{ key: string }> }) {
   const { key } = await params;

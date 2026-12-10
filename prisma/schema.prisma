@@ -178,7 +178,7 @@ model ArticleTag {
   @@map("article_tags")
 }
 
-/// Bibliothèque d'images. Le fichier est sur le stockage (R2, disque…), ici ses infos.
+/// Bibliothèque d'images. Le fichier est sur le stockage (table media_files), ici ses infos.
 model Media {
   id           String   @id @default(cuid())
   /// Nom d'origine, affiché dans l'admin.
@@ -225,6 +225,19 @@ model Contact {
   @@index([status, createdAt])
   @@index([createdAt])
   @@map("contacts")
+}
+
+/// Contenu des images de la bibliothèque (WebP optimisé, 2400 px max).
+/// En base plutôt que sur le disque : un redéploiement Hostinger vide le dossier
+/// du site, la base, elle, est conservée et sauvegardée. Table séparée de `media`
+/// pour que les listes de l'admin ne chargent jamais les fichiers.
+model MediaFile {
+  /// Même valeur que Media.storageKey (nom généré par le serveur).
+  key       String   @id @db.VarChar(100)
+  data      Bytes    @db.MediumBlob
+  createdAt DateTime @default(now())
+
+  @@map("media_files")
 }
 
 // ─── Paramètres du site ──────────────────────────────────────────────────────
