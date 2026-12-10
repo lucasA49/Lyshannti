@@ -15,6 +15,7 @@ function SplitHero({
   description,
   image,
   imageLabel,
+  imagePositionClassName = "object-[55%_center] lg:object-[60%_top]",
   titleClassName,
 }: {
   id: string
@@ -24,6 +25,8 @@ function SplitHero({
   image?: StaticImageData
   /** Texte alternatif de la photo (obligatoire avec `image`). */
   imageLabel?: string
+  /** Cadrage de la photo (classes object-position), selon le sujet de l'image. */
+  imagePositionClassName?: string
   /** Pour ajuster la taille d'un titre long. */
   titleClassName?: string
 }) {
@@ -89,7 +92,7 @@ function SplitHero({
               placeholder="blur"
               loading="eager"
               fetchPriority="high"
-              className="object-cover object-[55%_center] lg:object-[60%_top]"
+              className={cn("object-cover", imagePositionClassName)}
             />
           </div>
         )}

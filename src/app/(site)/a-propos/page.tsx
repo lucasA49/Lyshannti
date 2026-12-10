@@ -32,7 +32,8 @@ export default function AboutPage() {
         }
         description={description}
         image={heroImage}
-        imageLabel="Femme de dos, un lys rose dans le chignon, entourée de bougies et de fleurs"
+        imageLabel="Portrait de Lyshannti, souriante, en robe de dentelle turquoise et chapeau assorti"
+        imagePositionClassName="object-[50%_22%] lg:object-[50%_20%]"
       />
       <StorySection />
       <ValuesSection />
