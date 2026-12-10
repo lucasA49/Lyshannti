@@ -2,10 +2,13 @@
 // Table settings (modifiable dans /admin/parametres) si la base est disponible ;
 // sinon valeurs de siteConfig. Serveur uniquement.
 
+import { cache } from "react"
+
 import { siteConfig } from "@/config/site"
 
 export type PublicSettings = {
   tagline: string
+  description: string
   phone: string
   email: string
   city: string
@@ -17,6 +20,7 @@ export type PublicSettings = {
 
 const defaults: PublicSettings = {
   tagline: siteConfig.tagline,
+  description: siteConfig.description,
   phone: siteConfig.contact.phone,
   email: siteConfig.contact.email,
   city: siteConfig.contact.city,
@@ -26,7 +30,9 @@ const defaults: PublicSettings = {
   linkedin: siteConfig.socials.linkedin,
 }
 
-export async function getPublicSettings(): Promise<PublicSettings> {
+// cache() : une seule lecture en base par requête, même si les métadonnées,
+// l'accueil et le pied de page appellent tous cette fonction.
+export const getPublicSettings = cache(async (): Promise<PublicSettings> => {
   if (!process.env.DATABASE_URL) return defaults
   const { db } = await import("@/lib/db")
   // Le pied de page et l'en-tête de CHAQUE page lisent ces paramètres : une base
@@ -43,7 +49,9 @@ export async function getPublicSettings(): Promise<PublicSettings> {
   }
   if (!row) return defaults
   return {
-    tagline: row.tagline,
+    // Slogan et description servent aux titres et au référencement : vides, on garde ceux du code.
+    tagline: row.tagline || defaults.tagline,
+    description: row.description || defaults.description,
     phone: row.phone,
     email: row.email,
     city: row.city,
@@ -52,4 +60,4 @@ export async function getPublicSettings(): Promise<PublicSettings> {
     facebook: row.facebookUrl,
     linkedin: row.linkedinUrl,
   }
-}
+})

@@ -1,14 +1,17 @@
 import type { MetadataRoute } from "next";
 
 import { siteConfig } from "@/config/site";
+import { getPublicSettings } from "@/lib/site-settings";
 
-export const dynamic = "force-static";
+// Description = celle des Paramètres de l'admin, relue au plus toutes les heures.
+export const revalidate = 3600;
 
-export default function manifest(): MetadataRoute.Manifest {
+export default async function manifest(): Promise<MetadataRoute.Manifest> {
+  const { description } = await getPublicSettings();
   return {
     name: siteConfig.name,
     short_name: siteConfig.name,
-    description: siteConfig.description,
+    description,
     lang: "fr",
     start_url: ".",
     display: "browser",

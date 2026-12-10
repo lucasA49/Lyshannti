@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import { siteConfig } from "@/config/site";
 import { ogImage } from "@/lib/seo";
+import { getPublicSettings } from "@/lib/site-settings";
 import "./globals.css";
 
 const inter = Inter({
@@ -15,20 +16,23 @@ const playfair = Playfair_Display({
   style: ["normal", "italic"],
 });
 
-export const metadata: Metadata = {
+// Slogan et description viennent des Paramètres de l'admin (repli : siteConfig).
+export async function generateMetadata(): Promise<Metadata> {
+  const { tagline, description } = await getPublicSettings();
+  return {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} – ${siteConfig.tagline}`,
+    default: `${siteConfig.name} – ${tagline}`,
     template: `%s | ${siteConfig.name}`,
   },
-  description: siteConfig.description,
+  description,
   applicationName: siteConfig.name,
   openGraph: {
     type: "website",
     locale: siteConfig.locale,
     siteName: siteConfig.name,
     title: siteConfig.name,
-    description: siteConfig.description,
+    description,
     url: "/",
     images: [ogImage],
   },
@@ -49,7 +53,8 @@ export const metadata: Metadata = {
   robots: siteConfig.indexable
     ? { index: true, follow: true }
     : { index: false, follow: false },
-};
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: "#211325",
